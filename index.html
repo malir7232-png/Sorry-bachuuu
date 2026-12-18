@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Bachuu 🥺❤️</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ffdde1 0%, #ee9ca7 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      overflow-x: hidden;
+      color: #4a154b;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(194, 24, 91, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 8px;
+    }
+    .music-btn {
+      background: #fce4ec;
+      color: #ad1457;
+      border: 1.5px solid #f48fb1;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    h1 { font-size: 1.55rem; color: #d81b60; margin-bottom: 6px; }
+    p.sub { font-size: 0.95rem; color: #6a1b9a; margin-bottom: 14px; }
+
+    .stage {
+      height: 195px;
+      background: #fff5f8;
+      border: 2px dashed #f48fb1;
+      border-radius: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .char {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.6s ease;
+    }
+    .sorry-doll {
+      position: relative;
+      width: 82px;
+      height: 82px;
+      background: #ffe0bd;
+      border-radius: 50%;
+      border: 3px solid #f48fb1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+      animation: bowSorry 1.6s ease-in-out infinite;
+    }
+    .sorry-doll .eyes { font-size: 1.5rem; margin-top: 6px; }
+    .sorry-doll .mouth { font-size: 0.95rem; }
+    .ear-hand-left, .ear-hand-right {
+      position: absolute;
+      top: 26px;
+      font-size: 1.35rem;
+    }
+    .ear-hand-left { left: -16px; transform: rotate(-20deg); }
+    .ear-hand-right { right: -16px; transform: rotate(20deg) scaleX(-1); }
+    .ear-left, .ear-right {
+      position: absolute;
+      top: 28px;
+      width: 14px;
+      height: 22px;
+      background: #ffccb3;
+      border: 2px solid #e57373;
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .ear-left { left: -9px; }
+    .ear-right { right: -9px; }
+
+    @keyframes bowSorry {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(8px) scale(0.96, 1.03); }
+    }
+    .tag {
+      margin-top: 8px;
+      background: #e91e63;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+    .girl-avatar { font-size: 3.4rem; transition: transform 0.5s ease; }
+
+    #sorry-bubble {
+      min-height: 44px;
+      background: #fce4ec;
+      color: #ad1457;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    button.action {
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    button.action:active { transform: scale(0.94); }
+    .btn-forgive {
+      background: linear-gradient(90deg, #ff4081, #f50057);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(245, 0, 87, 0.3);
+    }
+    .btn-more {
+      background: #f3e5f5;
+      color: #6a1b9a;
+      border: 2px solid #ce93d8;
+    }
+    .btn-no {
+      background: #eceff1;
+      color: #455a64;
+      position: relative;
+    }
+    .counter {
+      font-size: 0.82rem;
+      color: #880e4f;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+    .audio-note {
+      font-size: 0.76rem;
+      color: #7b1fa2;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+    .heart-pop {
+      position: absolute;
+      font-size: 1.6rem;
+      pointer-events: none;
+      animation: floatUp 1.5s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-140px) scale(1.4); opacity: 0; }
+    }
+    .happy .sorry-doll { animation: none; background: #fff0f6; border-color: #e91e63; }
+    .happy .char-boy { transform: translateX(18px); }
+    .happy .char-girl { transform: translateX(-18px); }
+  </style>
+</head>
+<body>
+  <div class="card" id="card">
+    <div class="top-bar">
+      <button type="button" class="music-btn" id="music-btn" onclick="toggleMusic()">🎵 Play Song</button>
+    </div>
+
+    <h1>I Am Really Sorry 🥺</h1>
+    <p class="sub">Dekho kaan pakad ke maafi maang raha hoon...</p>
+
+    <audio id="bg-song" src="sorry.mp3" loop preload="auto"></audio>
+
+    <div class="stage" id="stage">
+      <div class="char char-boy" id="boy">
+        <div class="sorry-doll">
+          <div class="ear-left"></div>
+          <div class="ear-right"></div>
+          <div class="ear-hand-left">🤏</div>
+          <div class="ear-hand-right">🤏</div>
+          <div class="eyes" id="boy-eyes">🥺</div>
+          <div class="mouth" id="boy-mouth">Sorry!</div>
+        </div>
+        <div class="tag">Kuchuu</div>
+      </div>
+
+      <div class="char char-girl" id="girl">
+        <div class="girl-avatar" id="girl-face">😠</div>
+        <div class="tag">Puchuu</div>
+      </div>
+    </div>
+
+    <div id="sorry-bubble">Meri galti hai... please gussa mat ho na 🙏</div>
+
+    <div class="btns" id="action-btns">
+      <button type="button" class="action btn-more" onclick="saySorry()">Aur Maafi Mango 🙏</button>
+      <button type="button" class="action btn-no" id="no-btn" onclick="dodgeNo()">Abhi Nahi 😤</button>
+      <button type="button" class="action btn-forgive" onclick="forgiveMe()">Maaf Kiya ❤️</button>
+    </div>
+
+    <div class="counter" id="counter">Sorry count: 1 baar</div>
+    <div class="audio-note" id="audio-note">File name: sorry.mp3 (index.html ke saath upload karein)</div>
+  </div>
+
+  <script>
+    let count = 1;
+    const song = document.getElementById("bg-song");
+    const musicBtn = document.getElementById("music-btn");
+    const audioNote = document.getElementById("audio-note");
+
+    const lines = [
+      "Kaan pakad ke sorry bol raha hoon yaar 🥺",
+      "Mujhse badi galti ho gayi, ab kabhi nahi karunga 🙏",
+      "Tumhara gussa dekh ke dil bhaari ho raha hai 💔",
+      "Ek chhoti si smile de do please, rasgulla khilaunga 🍨",
+      "Main bilkul pagal hoon, par tumse hi pyar karta hoon ❤️",
+      "100 baar bhi kaan pakad ke sorry bolne ko ready hoon!",
+      "Please Puchuu, maan jao na... bina tumhare maza nahi aata 😢",
+      "Ice cream + Rasgulla + Tight Hug sab dunga, maaf kar do! 🍦"
+    ];
+
+    const girlMoods = ["😠", "😒", "😑", "😕", "🙁", "😐", "🙂", "🥹"];
+
+    function playSongIfPossible() {
+      song.play().then(() => {
+        musicBtn.innerText = "⏸ Pause Song";
+        audioNote.innerText = "";
+      }).catch(() => {
+        audioNote.innerText = "Agar song na chale toh repo mein sorry.mp3 check karo";
+      });
+    }
+
+    function toggleMusic() {
+      if (song.paused) {
+        playSongIfPossible();
+      } else {
+        song.pause();
+        musicBtn.innerText = "🎵 Play Song";
+      }
+    }
+
+    song.addEventListener("error", () => {
+      audioNote.innerText = "sorry.mp3 nahi mili — same folder mein upload karein";
+    });
+
+    function spawnHearts(emoji = "🥺", total = 4) {
+      const stage = document.getElementById("stage");
+      for (let i = 0; i < total; i++) {
+        const h = document.createElement("div");
+        h.className = "heart-pop";
+        h.innerText = emoji;
+        h.style.left = (20 + Math.random() * 60) + "%";
+        h.style.bottom = "20px";
+        stage.appendChild(h);
+        setTimeout(() => h.remove(), 1500);
+      }
+    }
+
+    function saySorry() {
+      playSongIfPossible();
+      count++;
+      const msg = lines[(count - 2) % lines.length];
+      document.getElementById("sorry-bubble").innerText = msg;
+      document.getElementById("counter").innerText = `Sorry count: ${count} baar`;
+      document.getElementById("girl-face").innerText = girlMoods[Math.min(count - 1, girlMoods.length - 1)];
+      spawnHearts("🙏", 3);
+      if (navigator.vibrate) navigator.vibrate(30);
+    }
+
+    function dodgeNo() {
+      saySorry();
+      const btn = document.getElementById("no-btn");
+      const rx = (Math.random() - 0.5) * 90;
+      const ry = (Math.random() - 0.5) * 35;
+      btn.style.transform = `translate(${rx}px, ${ry}px)`;
+      document.getElementById("sorry-bubble").innerText = "Aisa mat karo yaar... ek baar aur soch lo 🥺";
+    }
+
+    function forgiveMe() {
+      playSongIfPossible();
+      const stage = document.getElementById("stage");
+      stage.classList.add("happy");
+      document.getElementById("boy-eyes").innerText = "🥰";
+      document.getElementById("boy-mouth").innerText = "Yay! ❤️";
+      document.getElementById("girl-face").innerText = "😍";
+      document.getElementById("sorry-bubble").innerText = "Thank youuu! Tum duniya ki sabse best ho ❤️";
+      document.getElementById("action-btns").innerHTML = `<button type="button" class="action btn-forgive" onclick="spawnHearts('💖', 8)">Send Hug & Kiss 🤗💋</button>`;
+      document.getElementById("counter").innerText = `Total ${count} baar sorry bolne ke baad maan gayi! 🎉`;
+      spawnHearts("💖", 10);
+      if (navigator.vibrate) navigator.vibrate([50, 40, 80]);
+    }
+  </script>
+</body>
+</html>
